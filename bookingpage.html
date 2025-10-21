@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book a Session – BODYNG BEAUTY SPAR</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white text-gray-900 font-sans">
+<div id="header"></div>
+
+
+  <header class="bg-pink-50 py-16 text-center">
+    <h1 class="text-4xl font-extrabold text-gray-800">Book a Session</h1>
+    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+      Choose from our expert skincare consultations, facial treatments, or injectable beauty services.
+    </p>
+  </header>
+
+  
+  <section class="py-12 px-6 max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-8 text-center">
+      <div class="border p-6 rounded-lg shadow hover:shadow-md transition">
+        <h2 class="text-xl font-semibold mb-2">Facials</h2>
+        <p class="text-gray-600">Deep cleansing, anti-aging, hydrating treatments tailored to your skin.</p>
+      </div>
+      <div class="border p-6 rounded-lg shadow hover:shadow-md transition">
+        <h2 class="text-xl font-semibold mb-2">Injectables</h2>
+        <p class="text-gray-600">Botox, fillers, and anti-wrinkle solutions from certified professionals.</p>
+      </div>
+      <div class="border p-6 rounded-lg shadow hover:shadow-md transition">
+        <h2 class="text-xl font-semibold mb-2">Skin Consultation</h2>
+        <p class="text-gray-600">Let our skincare experts recommend the best regimen for your glow.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="bg-gray-50 py-16 px-6">
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow">
+      <h2 class="text-2xl font-bold mb-6 text-center">Book Your Appointment</h2>
+      <form class="space-y-6">
+      
+        <div>
+          <label for="name" class="block mb-2 text-sm font-medium">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500" />
+        </div>
+
+        
+        <div>
+          <label for="email" class="block mb-2 text-sm font-medium">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500" />
+        </div>
+
+        
+        <div>
+          <label for="phone" class="block mb-2 text-sm font-medium">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+234..." class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500" />
+        </div>
+
+      
+        <div>
+          <label for="service" class="block mb-2 text-sm font-medium">Select a Service</label>
+          <select id="service" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500">
+            <option>Facial Treatment</option>
+            <option>Botox / Injectables</option>
+            <option>Skin Consultation</option>
+          </select>
+        </div>
+
+        
+        <div>
+          <label for="date" class="block mb-2 text-sm font-medium">Preferred Date</label>
+          <input type="date" id="date" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500" />
+        </div>
+
+        
+        <div>
+          <label for="time" class="block mb-2 text-sm font-medium">Preferred Time</label>
+          <input type="time" id="time" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500" />
+        </div>
+
+        
+        <div>
+          <label for="message" class="block mb-2 text-sm font-medium">Any Notes?</label>
+          <textarea id="message" rows="4" placeholder="Let us know if you have any skin concerns..." class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
+        </div>
+
+       
+        <div class="text-center">
+          <button type="submit" class="bg-pink-600 text-white px-8 py-3 rounded-full hover:bg-pink-700">Submit Booking</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-white py-8 px-6 text-center text-sm">
+    <p>&copy; 2025 BODYNG BEAUTY SPAR. All rights reserved.</p>
+  </footer>
+<script>
+  
+  fetch("header.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("header").innerHTML = data;
+    });
+</script>
+<div id="footer"></div>
+
+<script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("footer").innerHTML = data;
+    });
+</script>
+</body>
+</html>

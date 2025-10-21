@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart – BODYNG BEAUTY SPAR</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-white text-gray-900 font-sans">
+  
+  <div id="header"></div>
+
+ 
+  <main class="max-w-4xl mx-auto py-12 px-4">
+    <h1 class="text-2xl font-bold mb-6">Your Cart</h1>
+    <div id="cart-contents" class="space-y-4"></div>
+
+    <div id="cart-summary" class="mt-8 bg-white p-6 rounded shadow">
+      <p class="text-lg">Subtotal: <span id="subtotal">₦0</span></p>
+      <div class="mt-4">
+        <a href="checkout.html" id="checkout-btn" class="inline-block bg-pink-600 text-white px-6 py-3 rounded-full hover:bg-pink-700">Proceed to Checkout</a>
+      </div>
+    </div>
+  </main>
+
+  
+  <script>
+    function money(n){ return '₦' + n.toLocaleString(); }
+    function getCart(){ return JSON.parse(localStorage.getItem('bg_cart') || '[]'); }
+    function saveCart(c){ localStorage.setItem('bg_cart', JSON.stringify(c)); }
+
+    function renderCart(){
+      const container = document.getElementById('cart-contents');
+      const cart = getCart();
+      container.innerHTML = '';
+      if (cart.length === 0) {
+        container.innerHTML = '<p>Your cart is empty. <a href="shop.html" class="text-pink-600 underline">Shop now</a></p>';
+        document.getElementById('subtotal').textContent = money(0);
+        document.getElementById('checkout-btn').classList.add('opacity-50','pointer-events-none');
+        return;
+      }
+
+      let subtotal = 0;
+      cart.forEach(item => {
+        subtotal += item.price * item.qty;
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-4 bg-white p-4 rounded shadow';
+        row.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" class="w-20 h-20 object-cover rounded" />
+          <div class="flex-1">
+            <h3 class="font-semibold">${item.name}</h3>
+            <p class="text-sm text-gray-500">${money(item.price)}</p>
+            <div class="mt-2 flex items-center space-x-2">
+              <button class="px-2 py-1 border rounded decrease" data-id="${item.id}">-</button>
+              <span class="px-3 py-1 border rounded">${item.qty}</span>
+              <button class="px-2 py-1 border rounded increase" data-id="${item.id}">+</button>
+              <button class="ml-4 text-sm text-red-500 remove" data-id="${item.id}">Remove</button>
+            </div>
+          </div>
+          <div class="text-right font-semibold">${money(item.price * item.qty)}</div>
+        `;
+        container.appendChild(row);
+      });
+
+      document.getElementById('subtotal').textContent = money(subtotal);
+
+      document.querySelectorAll('.increase').forEach(btn => btn.addEventListener('click', (e)=> changeQty(e.currentTarget.dataset.id, 1)));
+      document.querySelectorAll('.decrease').forEach(btn => btn.addEventListener('click', (e)=> changeQty(e.currentTarget.dataset.id, -1)));
+      document.querySelectorAll('.remove').forEach(btn => btn.addEventListener('click', (e)=> removeItem(e.currentTarget.dataset.id)));
+    }
+
+    function changeQty(id, delta){
+      const cart = getCart();
+      const item = cart.find(i=>i.id===id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty < 1) item.qty = 1;
+      saveCart(cart);
+      renderCart();
+    }
+
+    function removeItem(id){
+      let cart = getCart();
+      cart = cart.filter(i=>i.id!==id);
+      saveCart(cart);
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+
+  
+  <div id="footer"></div>
+
+  <script>
+    fetch("header.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("header").innerHTML = data);
+
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("footer").innerHTML = data);
+  </script>
+</body>
+</html>
+

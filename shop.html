@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop – BODYNG BEAUTY SPAR</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+ 
+  <div id="header"></div>
+
+ 
+  <header class="bg-pink-50 py-16 text-center">
+    <h1 class="text-4xl font-extrabold text-gray-800">Shop Our Products</h1>
+    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+      Explore our curated skincare and beauty essentials designed to make you glow.
+    </p>
+  </header>
+
+
+  <section class="py-12 px-6 max-w-6xl mx-auto">
+    <div id="product-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+     
+    </div>
+  </section>
+
+
+  <div id="footer"></div>
+
+ 
+  <script>
+    fetch("header.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("header").innerHTML = data);
+
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("footer").innerHTML = data);
+  </script>
+
+  
+  <script>
+    const products = [
+      { id: "p1", name: "Glow Facial Cream", price: 8500, img: "images/cream1.jpg" },
+      { id: "p2", name: "Hydrating Toner", price: 6500, img: "images/toner1.jpg" },
+      { id: "p3", name: "Vitamin C Serum", price: 12000, img: "images/Image2.jpg" },
+      { id: "p4", name: "Body Scrub", price: 7500, img:       "images/scrub1.jpg" },
+      { id: "p5", name: "Whitening Lotion", price: 9500, img: "images/lotion1.jpg" },
+      { id: "p6", name: "Essential Oils Set", price: 11000, img: "images/oil1.jpg" },
+      { id: "p7", name: "Sunscreen SPF 50+", price: 7000, img: "images/sunscreen1.jpg" },
+      { id: "p8", name: "Luxury Facial Mask", price: 3000, img: "images/mask1.jpg" }
+    ];
+
+    function money(n){ return '₦' + n.toLocaleString(); }
+    function getCart(){ return JSON.parse(localStorage.getItem('bg_cart') || '[]'); }
+    function saveCart(c){ localStorage.setItem('bg_cart', JSON.stringify(c)); }
+
+    function addToCart(id){
+      let cart = getCart();
+      const item = products.find(p => p.id === id);
+      const exist = cart.find(i => i.id === id);
+      if (exist) {
+        exist.qty += 1;
+      } else {
+        cart.push({...item, qty: 1});
+      }
+      saveCart(cart);
+      alert(`${item.name} added to cart! 🛒`);
+    }
+
+    function renderProducts(){
+      const container = document.getElementById('product-grid');
+      container.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'border rounded-lg overflow-hidden shadow hover:shadow-md transition';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" class="w-full h-56 object-cover">
+          <div class="p-4 text-center">
+            <h3 class="font-semibold text-lg mb-2">${p.name}</h3>
+            <p class="text-pink-600 font-bold mb-3">${money(p.price)}</p>
+            <button onclick="addToCart('${p.id}')" class="bg-pink-600 text-white px-6 py-2 rounded-full hover:bg-pink-700">Add to Cart</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
+

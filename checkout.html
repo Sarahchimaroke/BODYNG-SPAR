@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout – BODYNG</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white text-gray-900 font-sans">
+ <div id="header"></div>
+
+  <main class="max-w-3xl mx-auto py-12 px-4">
+    <h1 class="text-2xl font-bold mb-6">Checkout</h1>
+    <form id="checkout-form" class="space-y-4 bg-white p-6 rounded shadow">
+      <div>
+        <label class="block text-sm font-medium">Full name</label>
+        <input required id="fullname" class="w-full px-3 py-2 border rounded" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Email</label>
+        <input required type="email" id="email" class="w-full px-3 py-2 border rounded" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Phone</label>
+        <input required id="phone" class="w-full px-3 py-2 border rounded" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Delivery Address</label>
+        <textarea id="address" class="w-full px-3 py-2 border rounded"></textarea>
+      </div>
+      <div class="text-right">
+        <button type="submit" class="bg-pink-600 text-white px-6 py-2 rounded">Place Order</button>
+      </div>
+    </form>
+    <p id="message" class="mt-6 text-green-600"></p>
+  </main>
+
+  <script>
+    function getCart(){ return JSON.parse(localStorage.getItem('bg_cart') || '[]'); }
+    function saveCart(c){ localStorage.setItem('bg_cart', JSON.stringify(c)); }
+    document.getElementById('checkout-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Your cart is empty');
+        return;
+      }
+     
+      const order = {
+        id: 'ORD' + Date.now(),
+        items: cart,
+        customer: {
+          name: document.getElementById('fullname').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          address: document.getElementById('address').value,
+        },
+        total: cart.reduce((s,i)=>s + i.price * i.qty, 0),
+        createdAt: new Date().toISOString()
+      };
+      
+      saveCart([]);
+      document.getElementById('message').textContent = 'Thank you! Your order ' + order.id + ' has been placed (mock).';
+      
+    });
+
+   
+   fetch("header.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("header").innerHTML = data;
+    });
+</script>
+<div id="footer"></div>
+
+<script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("footer").innerHTML = data;
+    });
+</script>
+</body>
+</html>

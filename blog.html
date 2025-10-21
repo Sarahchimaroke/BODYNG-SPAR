@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | BODYNG BEAUTY SPAR</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-white text-gray-900 font-sans">
+
+ 
+  <div id="header"></div>
+
+ 
+  <section class="bg-pink-50 py-12 text-center">
+    <h2 class="text-3xl font-extrabold text-gray-800">Beauty & Skincare Tips 💅</h2>
+    <p class="mt-2 text-gray-600">Learn how to glow naturally and maintain healthy, radiant skin.</p>
+  </section>
+
+ 
+  <section class="py-16 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+    <article class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+      <img src="images/picture 1.jpg" alt="Skincare Routine" class="rounded w-full h-48 object-cover">
+      <h3 class="mt-4 text-lg font-semibold text-gray-800">5 Steps to Build a Simple Skincare Routine</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        Starting your skincare journey? Here’s how to cleanse, tone, and hydrate the right way.
+      </p>
+      <a href="#" class="mt-4 inline-block text-pink-600 font-semibold hover:underline">Read More →</a>
+    </article>
+
+    <article class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+      <img src="images/image3.jpg" alt="Sunscreen Tips" class="rounded w-full h-48 object-cover">
+      <h3 class="mt-4 text-lg font-semibold text-gray-800">Why You Should Never Skip Sunscreen</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        Protecting your skin from UV rays is the best anti-aging secret. Here’s why SPF matters.
+      </p>
+      <a href="#" class="mt-4 inline-block text-pink-600 font-semibold hover:underline">Read More →</a>
+    </article>
+
+    <article class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+      <img src="images/picture 4.jpg" alt="Natural Ingredients" class="rounded w-full h-48 object-cover">
+      <h3 class="mt-4 text-lg font-semibold text-gray-800">Top 5 Natural Ingredients for Glowing Skin</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        Discover the powerful plant-based ingredients that nourish and brighten your complexion.
+      </p>
+      <a href="#" class="mt-4 inline-block text-pink-600 font-semibold hover:underline">Read More →</a>
+    </article>
+  </section>
+
+
+  <section class="bg-pink-50 py-12 px-6 text-center">
+    <h4 class="text-xl font-bold text-gray-800">Join Our Glow Tribe ✨</h4>
+    <p class="mt-2 text-gray-600">Stay updated with skincare tips and exclusive offers.</p>
+    <form class="mt-4 max-w-md mx-auto flex">
+      <input type="email" placeholder="Your email" class="w-full px-4 py-2 rounded-l-full border border-gray-300" />
+      <button class="bg-pink-600 text-white px-6 py-2 rounded-r-full hover:bg-pink-700">Subscribe</button>
+    </form>
+  </section>
+
+  
+  <div id="footer"></div>
+
+  <script>
+  
+    fetch("header.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+      });
+
+ 
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+      });
+  </script>
+
+</body>
+</html>
